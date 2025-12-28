@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRUD Ventas de Perfumes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Ventas de Perfumes</h1>
+
+    <section class="card">
+      <h2>Nueva venta / Editar</h2>
+
+      <form id="saleForm">
+        <input type="hidden" id="saleId" />
+
+        <label>
+          Perfume
+          <input id="perfume" placeholder="Ej: Lattafa Asad" required />
+        </label>
+
+        <label>
+          Cliente
+          <input id="customer" placeholder="Ej: Juan Pérez" required />
+        </label>
+
+        <div class="row">
+          <label>
+            Cantidad
+            <input id="qty" type="number" min="1" value="1" required />
+          </label>
+
+          <label>
+            Precio unitario
+            <input id="price" type="number" min="0" step="0.01" placeholder="Ej: 25000" required />
+          </label>
+        </div>
+
+        <div class="row">
+          <button type="submit" id="saveBtn">Guardar</button>
+          <button type="button" id="cancelBtn" class="secondary">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Listado</h2>
+
+      <label>
+        Buscar (perfume o cliente)
+        <input id="search" placeholder="Escribí para filtrar..." />
+      </label>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Perfume</th>
+            <th>Cliente</th>
+            <th>Cant.</th>
+            <th>Unitario</th>
+            <th>Total</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="salesTbody"></tbody>
+      </table>
+
+      <p id="summary" class="summary"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
